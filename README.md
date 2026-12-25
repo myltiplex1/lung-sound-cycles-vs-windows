@@ -56,9 +56,28 @@ python code/5_analysis.py
 python code/6_figures.py
 ```
 
-The first script writes its tables to `results/`, and the comment at the top of the file says which table of the paper each one belongs to. The second script writes the figures to `figures/`.
+The first script writes its tables to `results/`, and the second writes the figures to `figures/`. The tables belong to these parts of the paper:
 
-Three files in `results/` come from other steps. `class_shares.csv` is written by the data preparation, `detector_quality.json` is written during training, and `early_experiment.csv` holds the scores of the early test of the spectral correction in the supplement. That test was run with an earlier version of the training code. The options `--no-correction` and `--no-changes` of the training scripts leave out the same two steps.
+| File in `results/` | Where it is used |
+|---|---|
+| `test_inputs.csv` | Table II |
+| `scores.csv` | Table III, Fig. 2, and the supplement |
+| `differences.csv` | Tables IV and V, Fig. 2, and the supplement |
+| `windows_without_overlap.csv` | Table V and the supplement |
+| `official_split.csv`, `official_differences.csv` | Table V and the supplement |
+| `stethoscopes.csv`, `stethoscope_differences.csv` | Results for each recording device |
+| `class_recall.csv` | Recall of each class in the supplement |
+| `other_checks.csv` | Additional checks described in the text |
+
+Three more files are written by other steps:
+
+| File in `results/` | Content | Source |
+|---|---|---|
+| `class_shares.csv` | Share of each class for different window lengths | Data preparation |
+| `detector_quality.json` | Settings and accuracy of the two detectors | Training |
+| `early_experiment.csv` | Early test of the spectral correction in the supplement | An earlier version of the training code |
+
+The early test can be repeated in a similar form with the options `--no-correction` and `--no-changes` of the training scripts.
 
 ## Repeating the training
 
@@ -85,7 +104,15 @@ python code/3_train_pytorch.py
 python code/4_combine_predictions.py
 ```
 
-These commands use the patient-disjoint split. Add `--split official` to each of them for the official split. The two training scripts are independent, so they can run at the same time on two graphics processors. To do this, set the environment variable `CUDA_VISIBLE_DEVICES` to 0 for the first script and to 1 for the second. With eight seeds on two NVIDIA T4 processors, the patient-disjoint split took about three hours. Adding `--quick` to a training script runs only two epochs, saves its output in a separate folder, and is useful for a first test.
+These commands use the patient-disjoint split. The following options are useful:
+
+| Aim | What to do |
+|---|---|
+| Use the official split | Add `--split official` to each of the three commands |
+| Make a short first test | Add `--quick` to a training script, which then runs two epochs and saves its output in a separate folder |
+| Use two graphics processors | Start both training scripts at the same time, with the environment variable `CUDA_VISIBLE_DEVICES` set to 0 for one and to 1 for the other |
+
+With eight seeds on two NVIDIA T4 processors, the patient-disjoint split took about three hours.
 
 The last command replaces the files in `predictions/`. After that, `5_analysis.py` and `6_figures.py` can be run as described above.
 
@@ -103,9 +130,14 @@ In the official split, patients 156 and 218 have recordings in both the training
 
 ## Format of the predictions
 
-Each file in `predictions/` is named after the training segments and the test input. Two endings mark the additional checks of the paper. Files ending in `_all_segments` also include the segments that lie mostly outside annotated cycles. In files ending in `_running`, the spectral correction used only the audio up to the end of each segment.
+Each file in `predictions/` is named after the training segments and the test input. In these names, `detected` stands for detector 1 and `detected2` for detector 2. Two endings mark the additional checks of the paper:
 
-A row holds the segment `id`, the `seed`, and the four class probabilities of each model. The recording, times, label, and patient of each `id` are listed in `segments.csv.gz` in the same folder. In these files, `detected` stands for detector 1 and `detected2` for detector 2.
+| Ending | Meaning |
+|---|---|
+| `_all_segments` | Also includes the segments that lie mostly outside annotated cycles |
+| `_running` | The spectral correction used only the audio up to the end of each segment |
+
+A row holds the segment `id`, the `seed`, and the four class probabilities of each model. The recording, times, label, and patient of each `id` are listed in `segments.csv.gz` in the same folder.
 
 ## Citation
 
