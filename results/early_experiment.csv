@@ -1,0 +1,17 @@
+trained_on,tested_on,spectral_correction,random_changes,score,score_sd,sensitivity,specificity
+cycles,cycles,no,no,0.501,0.008,0.393,0.61
+cycles,cycles,yes,no,0.534,0.007,0.297,0.771
+cycles,cycles,no,yes,0.506,0.022,0.381,0.63
+cycles,cycles,yes,yes,0.542,0.026,0.302,0.782
+cycles,windows,no,no,0.481,0.013,0.359,0.602
+cycles,windows,yes,no,0.513,0.013,0.252,0.774
+cycles,windows,no,yes,0.49,0.013,0.318,0.662
+cycles,windows,yes,yes,0.522,0.028,0.251,0.793
+windows,windows,no,no,0.464,0.01,0.341,0.586
+windows,windows,yes,no,0.528,0.006,0.248,0.807
+windows,windows,no,yes,0.496,0.027,0.357,0.635
+windows,windows,yes,yes,0.529,0.019,0.324,0.735
+windows,cycles,no,no,0.47,0.018,0.379,0.56
+windows,cycles,yes,no,0.539,0.004,0.273,0.804
+windows,cycles,no,yes,0.509,0.028,0.385,0.633
+windows,cycles,yes,yes,0.535,0.012,0.337,0.733

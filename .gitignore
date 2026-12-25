@@ -1,0 +1,10 @@
+# created by the scripts
+prepared/
+runs/
+figures/*.pdf
+figures/figS*
+# audio is never uploaded
+*.wav
+*.flac
+data/background_noise/
+__pycache__/

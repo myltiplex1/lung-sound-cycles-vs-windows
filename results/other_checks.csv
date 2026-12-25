@@ -1,0 +1,15 @@
+check,trained_on,tested_on,score,change
+all segments scored,cycles,detected,0.5191481918930204,0.0008786239300399012
+all segments scored,cycles,detected2,0.5397438320776965,0.002268288206735858
+all segments scored,cycles,windows,0.5396999261677775,-0.0025096376178235236
+all segments scored,windows,detected,0.5324539513224452,-0.003533847937629786
+all segments scored,windows,detected2,0.5475921842586104,-0.0029736416359836815
+all segments scored,windows,windows,0.5580610687577432,-0.0025149536755904034
+correction from past audio only,cycles,cycles,0.5708680594094744,-0.00018723244734919486
+correction from past audio only,cycles,detected,0.5173411516328688,-0.0009284163301117587
+correction from past audio only,cycles,detected2,0.5396932701179453,0.002217726246984686
+correction from past audio only,cycles,windows,0.5439811092418957,0.0017715454562946542
+correction from past audio only,windows,cycles,0.5730921673315357,-0.0009964193919766995
+correction from past audio only,windows,detected,0.5340851256694976,-0.0019026735905773862
+correction from past audio only,windows,detected2,0.5560346424773317,0.005468816582737568
+correction from past audio only,windows,windows,0.5626625255299088,0.0020865030965752096

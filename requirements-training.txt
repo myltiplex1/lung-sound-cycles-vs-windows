@@ -1,0 +1,8 @@
+-r requirements.txt
+librosa
+tensorflow
+tensorflow-hub
+setuptools<81
+torch
+torchlibrosa
+transformers
